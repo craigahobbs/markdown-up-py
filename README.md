@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/markdown-up)](https://pypi.org/project/markdown-up/)
 [![GitHub](https://img.shields.io/github/license/craigahobbs/markdown-up-py)](https://github.com/craigahobbs/markdown-up-py/blob/main/LICENSE)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/markdown-up)](https://pypi.org/project/markdown-up/)
+[![Responsible Maintenance](https://craigahobbs.github.io/responsible-maintenance/badge.svg)](https://craigahobbs.github.io/responsible-maintenance/)
 
 MarkdownUp is a Markdown viewer. This is the MarkdownUp backend application.
 
@@ -120,8 +121,3 @@ To write a backend application in BareScript, use the
 ## Development
 
 This package is developed using [python-build](https://github.com/craigahobbs/python-build#readme).
-It was started using [python-template](https://github.com/craigahobbs/python-template#readme) as follows:
-
-~~~
-template-specialize python-template/template/ markdown-up-py/ -k package markdown-up -k name 'Craig A. Hobbs' -k email 'craigahobbs@gmail.com' -k github 'craigahobbs' -k noapi 1
-~~~
