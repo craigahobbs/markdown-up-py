@@ -175,6 +175,7 @@ def create_markdown_up_stub(filename):
     <script type="module">
         import {{MarkdownUp}} from '/markdown-up/lib/appImports.js';
         const app = new MarkdownUp(window, {{
+            'files': true,
             'url': '{urllib.parse.quote(filename)}'
         }});
         app.run();

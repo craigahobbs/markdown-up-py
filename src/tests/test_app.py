@@ -74,7 +74,7 @@ class TestMarkdownUp(unittest.TestCase):
             self.assertEqual(start_response.status, '200 OK')
             self.assertEqual(
                 start_response.headers,
-                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"145b50bbe61504fb455af3c60599ca39"')]
+                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"18ec19a2f8747410f83bf1957e7319b2"')]
             )
             self.assertTrue(b'<title>MarkdownUp</title>' in b''.join(content))
 
@@ -96,7 +96,7 @@ class TestMarkdownUp(unittest.TestCase):
             self.assertEqual(start_response.status, '200 OK')
             self.assertEqual(
                 start_response.headers,
-                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"00890c48e54acdf4c568d071e9042ab6"')]
+                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"a69750d8fb22156f54368570683e727b"')]
             )
             self.assertTrue(content, [create_markdown_up_stub('index.md')])
 
@@ -149,17 +149,17 @@ class TestMarkdownUp(unittest.TestCase):
             self.assertEqual(start_response.status, '200 OK')
             self.assertEqual(
                 start_response.headers,
-                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"e9609c26809eb178142eee1ececf314b"')]
+                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"fba2aed8648e95f0f9ac86c59cb94a0b"')]
             )
             self.assertEqual(content, [create_markdown_up_stub('README.md')])
 
             # Auto HTML stub unmodified
             environ = chisel.Context.create_environ('GET', '/README.html')
-            environ['HTTP_IF_NONE_MATCH'] = '"e9609c26809eb178142eee1ececf314b"'
+            environ['HTTP_IF_NONE_MATCH'] = '"fba2aed8648e95f0f9ac86c59cb94a0b"'
             start_response = chisel.app.StartResponse()
             content = app(environ, start_response)
             self.assertEqual(start_response.status, '304 Not Modified')
-            self.assertEqual(start_response.headers, [('ETag', '"e9609c26809eb178142eee1ececf314b"')])
+            self.assertEqual(start_response.headers, [('ETag', '"fba2aed8648e95f0f9ac86c59cb94a0b"')])
             self.assertEqual(content, [])
 
             # Not found
@@ -215,7 +215,7 @@ class TestMarkdownUp(unittest.TestCase):
             self.assertEqual(start_response.status, '200 OK')
             self.assertEqual(
                 start_response.headers,
-                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"e9609c26809eb178142eee1ececf314b"')]
+                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"fba2aed8648e95f0f9ac86c59cb94a0b"')]
             )
             self.assertTrue(content, [create_markdown_up_stub('README.md')])
 
@@ -237,7 +237,7 @@ class TestMarkdownUp(unittest.TestCase):
             self.assertEqual(start_response.status, '200 OK')
             self.assertEqual(
                 start_response.headers,
-                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"00890c48e54acdf4c568d071e9042ab6"')]
+                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"a69750d8fb22156f54368570683e727b"')]
             )
             self.assertTrue(content, [create_markdown_up_stub('index.md')])
 
@@ -290,17 +290,17 @@ class TestMarkdownUp(unittest.TestCase):
             self.assertEqual(start_response.status, '200 OK')
             self.assertEqual(
                 start_response.headers,
-                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"e9609c26809eb178142eee1ececf314b"')]
+                [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"fba2aed8648e95f0f9ac86c59cb94a0b"')]
             )
             self.assertEqual(content, [create_markdown_up_stub('README.md')])
 
             # Auto HTML stub unmodified
             environ = chisel.Context.create_environ('GET', '/README.html')
-            environ['HTTP_IF_NONE_MATCH'] = '"e9609c26809eb178142eee1ececf314b"'
+            environ['HTTP_IF_NONE_MATCH'] = '"fba2aed8648e95f0f9ac86c59cb94a0b"'
             start_response = chisel.app.StartResponse()
             content = app(environ, start_response)
             self.assertEqual(start_response.status, '304 Not Modified')
-            self.assertEqual(start_response.headers, [('ETag', '"e9609c26809eb178142eee1ececf314b"')])
+            self.assertEqual(start_response.headers, [('ETag', '"fba2aed8648e95f0f9ac86c59cb94a0b"')])
             self.assertEqual(content, [])
 
             # Not found
@@ -336,6 +336,30 @@ class TestMarkdownUp(unittest.TestCase):
             self.assertTrue('/README.html' in app.requests)
             self.assertTrue('/README.md' in app.requests)
             self.assertFalse('/not-found.md' in app.requests)
+
+
+    def test_create_markdown_up_stub(self):
+        self.assertEqual(create_markdown_up_stub('My Notes.md').decode('utf-8'), '''\
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>MarkdownUp</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/markdown-up/app.css">
+        <link rel="preload" href="/markdown-up/bare-script/static/markdown.css" as="style">
+        <link rel="modulepreload" href="/markdown-up/lib/appImports.js" as="script">
+    </head>
+    <script type="module">
+        import {MarkdownUp} from '/markdown-up/lib/appImports.js';
+        const app = new MarkdownUp(window, {
+            'files': true,
+            'url': 'My%20Notes.md'
+        });
+        app.run();
+    </script>
+</html>
+''')
 
 
     def test_static_unknown_extension(self):
