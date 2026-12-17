@@ -8,6 +8,10 @@
 
 MarkdownUp is a Markdown viewer. This is the MarkdownUp backend application.
 
+To view a Markdown file without installing anything, open the
+[MarkdownUp application](https://craigahobbs.github.io/markdown-up/) and click its menu button (☰)
+at the top right - it runs in your browser, and it works offline.
+
 
 ## Links
 
@@ -40,6 +44,14 @@ You can view a specific file as follows:
 ~~~
 markdown-up README.md
 ~~~
+
+To view a Markdown file outside the folder MarkdownUp is serving - a note in another folder, say -
+click "Open file…" in the MarkdownUp menu (☰, at the top right) and pick the file, or drop the file on
+the page. Click "Paste" in the menu to view the Markdown text you've copied. Click "Files" in the menu
+to see the files you've opened, most recent first - click one to view it again, or delete it.
+MarkdownUp keeps a copy of the last 50 files in your browser, so open a file again after you change
+it. A file opened this way is viewed by itself, so its images and its links to your other files
+don't work.
 
 **Note:** MarkdownUp runs entirely offline. It does not use an external service to render Markdown
 files.
