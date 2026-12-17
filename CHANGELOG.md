@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.1 (2026-12-17)
+
+- [1d4b10c](https://github.com/craigahobbs/markdown-up-py/commit/1d4b10c) - chisel 2.6.14
+
+- [998c515](https://github.com/craigahobbs/markdown-up-py/commit/998c515) - the MarkdownUp pages turn on the frontend's files option - the menu's "Open file…", "Paste", and "Files" view a Markdown file outside the served folder \(markdown-up 5.4.5, chisel 2.6.14\)
+
 ## 3.4.0 (2026-11-25)
 
 - [efd3429](https://github.com/craigahobbs/markdown-up-py/commit/efd3429) - chisel 2.6
