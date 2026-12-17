@@ -98,7 +98,7 @@ class TestMarkdownUp(unittest.TestCase):
                 start_response.headers,
                 [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"a69750d8fb22156f54368570683e727b"')]
             )
-            self.assertTrue(content, [create_markdown_up_stub('index.md')])
+            self.assertEqual(content, [create_markdown_up_stub('index.md')])
 
             # Root subdir HTML
             environ = chisel.Context.create_environ('GET', '/sub2/')
@@ -217,7 +217,7 @@ class TestMarkdownUp(unittest.TestCase):
                 start_response.headers,
                 [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"fba2aed8648e95f0f9ac86c59cb94a0b"')]
             )
-            self.assertTrue(content, [create_markdown_up_stub('README.md')])
+            self.assertEqual(content, [create_markdown_up_stub('README.md')])
 
             # Root subdir reloc
             environ = chisel.Context.create_environ('GET', '/sub')
@@ -239,7 +239,7 @@ class TestMarkdownUp(unittest.TestCase):
                 start_response.headers,
                 [('Content-Type', 'text/html; charset=utf-8'), ('ETag', '"a69750d8fb22156f54368570683e727b"')]
             )
-            self.assertTrue(content, [create_markdown_up_stub('index.md')])
+            self.assertEqual(content, [create_markdown_up_stub('index.md')])
 
             # Root subdir HTML
             environ = chisel.Context.create_environ('GET', '/sub2/')
